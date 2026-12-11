@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://weejaes-ai.github.io/chodae-church/sitemap.xml
