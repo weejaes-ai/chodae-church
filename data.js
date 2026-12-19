@@ -134,6 +134,7 @@ window.CHURCH = {
   /* 주보: file 에 PDF 경로 (bulletins 폴더). file 이 "" 이면 '다음 주 예고' 카드로 표시
      ※ 헌금자 명단이 있는 면은 빼고 올리세요 */
   bulletins: [
+    { date: "2026-12-20", no: "", title: "새 생명을 주시는 예수", text: "디도서 3:4~7 · 대림절 넷째 주일", file: "bulletins/2026-12-20.html" },
     { date: "2026-12-13", no: "", title: "믿음으로 의롭다 하심", text: "로마서 3:23~26 · 대림절 셋째 주일", file: "bulletins/2026-12-13.html" },
     { date: "2026-12-06", no: "", title: "우리 죄를 지신 하나님의 어린양", text: "요한복음 1:29 · 대림절 둘째 주일", file: "bulletins/2026-12-06.html" },
     { date: "2026-11-29", no: "", title: "약속대로 오신 구원자", text: "이사야 9:6-7 · 대림절 첫째 주일", file: "bulletins/2026-11-29.html" },
