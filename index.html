@@ -107,6 +107,15 @@ nav.menu a{text-decoration:none;position:relative}
 .hero-side{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:24px}
 @media (max-width:960px){.hero-logo{width:110px}}
 .hero-sub{font-size:18px;color:var(--muted)}
+.holiday-notice{grid-column:1/-1;border:1px solid var(--line);border-left:4px solid var(--ember);background:var(--paper);padding:20px 24px;margin:-16px 0 32px}
+.holiday-notice[hidden]{display:none}
+.holiday-notice h2{font-size:clamp(20px,3vw,28px);font-family:var(--serif);line-height:1.3;margin-bottom:10px}
+.holiday-notice ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0 0 12px;padding:0}
+.holiday-notice li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.6;min-width:0}
+.holiday-notice time{display:block;font-weight:700;color:var(--ember)}
+.holiday-notice p{font-size:14px;color:var(--muted);margin:6px 0}
+.holiday-notice a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.holiday-notice{padding:16px;margin-bottom:24px}.holiday-notice ul{grid-template-columns:minmax(0,1fr)}}
 .next-card{border:1px solid var(--ink);padding:20px 22px;background:var(--paper)}
 .next-card .label{display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:pulse 1.8s infinite}
@@ -528,6 +537,17 @@ footer{background:var(--ink);color:var(--paper);padding:80px 0 120px}
   <section class="hero">
     <div class="wrap">
       <div class="hero-meta label"><span data-bind="denomination"></span><span data-bind="nameEn"></span><span id="today"></span></div>
+      <aside class="holiday-notice" id="holidayNotice" aria-labelledby="holidayTitle">
+        <h2 id="holidayTitle">성탄 · 연말연시 예배 안내</h2>
+        <ul>
+          <li><time datetime="2026-12-24T19:00:00+09:00">12/24 목요일 오후 7시</time>성탄 노방전도 · 교회에서 모임</li>
+          <li><time datetime="2026-12-25T11:00:00+09:00">12/25 금요일 오전 11시</time>성탄 감사 예배 · 오후 1시 30분 레크리에이션</li>
+          <li><time datetime="2026-12-31T22:30:00+09:00">12/31 목요일 오후 10시 30분</time>송구영신 예배</li>
+          <li><time datetime="2027-01-01T11:00:00+09:00">1/1 금요일 오전 11시</time>신년 예배</li>
+        </ul>
+        <p><strong>12/25 · 1/1 금요 저녁 성령집회는 없습니다.</strong></p>
+        <p><a href="bulletins/2026-12-20.html">12월 20일 주보에서 자세히 보기 ↗</a></p>
+      </aside>
       <h1 class="rv" id="slogan"></h1>
       <div class="hero-side rv">
         <span class="hero-logo" role="img" aria-label="초대교회 로고 · CHODAE CHURCH"></span>
@@ -917,9 +937,12 @@ const fmt = s => s.replace(/-/g,'.');
 document.title = C.name + ' — ' + C.slogan.join(' ');
 document.querySelectorAll('[data-bind]').forEach(el => el.textContent = C[el.dataset.bind] || '');
 $('#slogan').innerHTML = C.slogan.map((l,i) => `<span>${i===C.slogan.length-1 ? '<em>'+esc(l)+'</em>' : esc(l)}</span>`).join('');
-const now0 = new Date();
-$('#today').textContent = `${now0.getFullYear()}.${String(now0.getMonth()+1).padStart(2,'0')}.${String(now0.getDate()).padStart(2,'0')}`;
-$('#yr').textContent = now0.getFullYear();
+// 한국 교회 날짜는 방문자 기기의 시간대와 관계없이 서울 기준으로 표시합니다.
+const KST_OFFSET = 9 * 60 * 60 * 1000;
+const koreaDate = (t = new Date()) => new Date(t.getTime() + KST_OFFSET).toISOString().slice(0,10);
+const todayKst = koreaDate();
+$('#today').textContent = todayKst.replace(/-/g,'.');
+$('#yr').textContent = todayKst.slice(0,4);
 
 /* marquee */
 const v = C.verses.map(t => `<span>${esc(t)}</span>`).join('');
@@ -945,32 +968,50 @@ $('#prayLink').href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('�
 $('#liveBtn').href = $('#ftYt').href = C.youtube; if ($('#ftIg')) $('#ftIg').href = C.instagram;
 
 /* services + next */
+// 2026-12-20 주보: 날짜가 지정된 변경 사항만 적용; 가오 성전 및 정규 예배는 유지.
+const specialWorship = [
+  { date:'2026-12-25', day:5, time:'11:00', name:'성탄 감사 예배', place:'용운 성전', note:'오후 1시 30분 레크리에이션' },
+  { date:'2026-12-31', day:4, time:'22:30', name:'송구영신 예배', place:'용운 성전', note:'' },
+  { date:'2027-01-01', day:5, time:'11:00', name:'신년 예배', place:'용운 성전', note:'' }
+];
+const canceledFridays = new Set(['2026-12-25','2027-01-01']);
+const isFridayGathering = s => s.name === '금요성령집회' && s.place === '용운 성전';
+const isCanceled = (s, date) => isFridayGathering(s) && canceledFridays.has(date);
 function occurrences(s){ return (s.repeat || [s.day]); }
-function nextService(){
-  const now = new Date(); let best = null;
-  C.services.forEach(s => occurrences(s).forEach(d => {
-    const [h,m] = s.time.split(':').map(Number);
-    for (let k=0; k<8; k++){
-      const t = new Date(now); t.setDate(now.getDate()+k);
-      if (t.getDay() !== d) continue;
-      t.setHours(h,m,0,0);
-      const live = now >= t && now - t < 80*60000;
-      if (t > now || live){ if (!best || t < best.t) best = {s, t, live}; break; }
-    }
-  }));
+function nextService(now = new Date()){
+  let best = null;
+  const consider = (s,date) => {
+    if (isCanceled(s,date)) return;
+    const t = new Date(date + 'T' + s.time + ':00+09:00');
+    const live = now >= t && now - t < 80*60000;
+    if ((t > now || live) && (!best || t < best.t)) best = {s,t,live};
+  };
+  // 자정 직전 시작한 예배도 진행 중인 시간 범위 안에서는 표시합니다.
+  const base = new Date(koreaDate(now) + 'T00:00:00+09:00');
+  specialWorship.forEach(s => consider(s,s.date));
+  for (let k=-1; k<8; k++){
+    const shifted = new Date(base.getTime() + k*86400000 + KST_OFFSET);
+    const date = shifted.toISOString().slice(0,10), day = shifted.getUTCDay();
+    C.services.forEach(s => { if (occurrences(s).includes(day)) consider(s,date); });
+  }
   return best;
 }
 let filter = 'all';
 function renderTimes(){
-  const nx = nextService();
-  const list = C.services.slice().sort((a,b) => (a.day===0?0:1)-(b.day===0?0:1) || a.time.localeCompare(b.time))
-    .filter(s => filter==='all' || (filter==='sun' ? s.day===0 : s.day!==0));
+  const nx = nextService(), today = koreaDate();
+  const holiday = today <= '2027-01-01';
+  $('#holidayNotice').hidden = !holiday;
+  const dated = specialWorship.filter(s => s.date >= today || (nx && nx.s === s && nx.live));
+  const standard = C.services.slice().sort((a,b) => (a.day===0?0:1)-(b.day===0?0:1) || a.time.localeCompare(b.time));
+  const list = [...dated,...standard].filter(s => filter==='all' || (filter==='sun' ? s.day===0 : s.day!==0));
   $('#times').innerHTML = list.map(s => {
     const isNext = nx && nx.s === s;
-    const day = s.repeat ? s.note : DAYS[s.day] + (s.day===0 ? '' : '요일');
+    const day = s.date ? s.date.replace(/-/g,'.')+' '+DAYS[s.day]+'요일' : s.repeat ? s.note : DAYS[s.day] + (s.day===0 ? '' : '요일');
+    const upcomingCancellations = [...canceledFridays].filter(d => d >= today).map(d => d.slice(5).replace('-','/')).join(' · ');
+    const note = isFridayGathering(s) && upcomingCancellations ? upcomingCancellations + ' 휴회' : s.repeat ? '' : s.note;
     return `<div class="time-row${isNext?' next':''}"><div class="t">${s.time}</div>
       <div class="nm">${esc(s.name)}${isNext?`<span class="badge">${nx.live?'지금 예배 중':'NEXT'}</span>`:''}</div>
-      <div class="pl">${esc(day)} · ${esc(s.place)}</div><div class="nt">${s.repeat?'':esc(s.note)}</div></div>`;
+      <div class="pl">${esc(day)} · ${esc(s.place)}</div><div class="nt">${esc(note)}</div></div>`;
   }).join('');
 }
 document.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => {
@@ -978,8 +1019,8 @@ document.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => {
 });
 function tick(){
   const nx = nextService(); if (!nx) return;
-  $('#nextName').textContent = nx.s.name;
-  if (nx.live){ $('#nextLabel').textContent = '지금 예배 중'; $('#count').innerHTML = '함께 예배해요 <small>온라인으로도 참여 가능</small>'; return; }
+  $('#nextName').textContent = nx.s.name + ' · ' + nx.s.place;
+  if (nx.live){ $('#nextLabel').textContent = '지금 예배 중'; $('#count').innerHTML = '함께 예배해요'; return; }
   $('#nextLabel').textContent = '다음 예배까지';
   let d = Math.max(0, nx.t - new Date())/1000;
   const D = Math.floor(d/86400), H = Math.floor(d%86400/3600), M = Math.floor(d%3600/60), S = Math.floor(d%60), p = n => String(n).padStart(2,'0');
