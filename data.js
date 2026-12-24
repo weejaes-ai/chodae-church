@@ -170,6 +170,24 @@ window.CHURCH = {
   ministries: [
     {
       place: "대만 가오슝 · 浸信會我們教會高雄堂",
+      title: "대만 가오슝 주일예배 말씀, 믿음으로 걸어갈 때",
+      verse: "“그 성에 큰 기쁨이 있더라” (행 8:8)",
+      text: [
+        "대만 가오슝 단기선교 중 12월 20일 주일예배에서 전해진 말씀입니다. 한국어 설교를 중국어로 통역하며, 두 나라 성도들이 함께 말씀을 들었습니다.",
+        "박해로 흩어진 사람들이 두루 다니며 복음을 전한 사도행전 8장의 말씀과, 부족했던 선교 재정을 하나님께서 채워 주신 간증이 담겨 있습니다.",
+        "우리가 믿음으로 발을 내디딜 때 함께하시는 하나님을 영상으로 만나 보세요."
+      ],
+      tags: ["주일예배 말씀", "대만 가오슝", "단기선교"],
+      video: { src: "images/ministry/kaohsiung-sermon-2026.mp4", poster: "images/ministry/kaohsiung-sermon-2026.jpg", caption: "주일예배 말씀 영상 · 7분" },
+      photos: [
+        { src: "images/ministry/kaohsiung-sermon-1.jpg", caption: "통역과 함께 전한 말씀" },
+        { src: "images/ministry/kaohsiung-sermon-2.jpg", caption: "주일, 예배당에서" },
+        { src: "images/ministry/kaohsiung-sermon-3.jpg", caption: "함께 모인 선교팀" },
+        { src: "images/ministry/kaohsiung-sermon-4.jpg", caption: "공항에서 함께한 선교팀" }
+      ]
+    },
+    {
+      place: "대만 가오슝 · 浸信會我們教會高雄堂",
       title: "대만 가오슝 단기선교, 그 성에 큰 기쁨이 있더라",
       verse: "“그 흩어진 사람들이 두루 다니며 복음의 말씀을 전할새 … 그 성에 큰 기쁨이 있더라” (행 8:4, 8)",
       text: [
