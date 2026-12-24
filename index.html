@@ -131,14 +131,6 @@ nav.menu a{text-decoration:none;position:relative}
   .hero h1,.hero-side{grid-column:1/-1}.hero-side{margin-top:32px}.hero-photo{aspect-ratio:4/3;margin-top:40px}
 }
 
-/* hero 그림 (풍랑 위로 오시는 예수님) */
-.hero-art{grid-column:1/-1;margin:56px 0 0;position:relative;aspect-ratio:16/9;background:#f2ead7;overflow:hidden;border:1px solid var(--line)}
-.hero-art img{width:100%;height:100%;display:block;object-fit:cover}
-.art-verse{position:absolute;left:0;right:0;bottom:0;padding:80px 32px 28px;color:#fff;font-family:var(--serif);font-weight:800;
-  font-size:clamp(20px,3.2vw,40px);letter-spacing:-.02em;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.62));
-  pointer-events:none}
-.art-verse small{display:block;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.08em;opacity:.8;margin-top:6px}
-@media (max-width:960px){.hero-art{margin-top:28px;grid-column:1/-1;order:1}.hero-side{order:2}.art-verse{padding:48px 16px 16px}}
 
 /* photo frame with graceful placeholder */
 .ph{position:relative;overflow:hidden;background:
@@ -556,10 +548,6 @@ footer{background:var(--ink);color:var(--paper);padding:80px 0 120px}
           <a class="btn" id="liveBtn" target="_blank" rel="noopener">온라인 예배</a>
         </div>
       </div>
-      <figure class="hero-art rv" id="heroArt">
-        <img src="images/hero-storm.jpg" alt="풍랑 속 제자들의 배를 향해 바다 위로 걸어오시는 예수님 그림" fetchpriority="high">
-        <figcaption class="art-verse" id="artVerse">“안심하라 나니 두려워하지 말라”<small>마태복음 14:27</small></figcaption>
-      </figure>
     </div>
   </section>
 
