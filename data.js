@@ -57,7 +57,7 @@ window.CHURCH = {
     ]
   },
 
-  /* 담임목사 저서 — 부크크(bookk.co.kr) 판매 링크
+  /* 담임목사 저서 — 책날개 판매 링크 (전자책만 부크크)
      url 이 "" 이면 '출간 준비 중'으로 표시됩니다 */
   books: [
     {
@@ -67,8 +67,8 @@ window.CHURCH = {
       desc: "도곡산 기도원 축복 대성회에서 선포한 설교 세 편을 세 장으로 엮었습니다. 익숙한 생각의 자리를 떠나, 성령이 일하시는 안디옥 교회로 걸어가는 길을 그립니다.",
       cover: "https://file.bookk.co.kr/thumbnails/products/6ad7178349f66c195269453c/thumbnail?w=600",
       items: [
-        { title: "종이책", sub: "A5", price: "13,000원", url: "https://bookk.co.kr/bookStore/6ad7178349f66c195269453c" },
-        { title: "전자책", sub: "eBook", price: "9,000원", url: "https://bookk.co.kr/bookStore/6adb013c13b8a276e6a68084" }
+        { title: "종이책", sub: "A5", price: "13,000원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/antioch" },
+        { title: "전자책", sub: "eBook · 부크크", price: "9,000원", url: "https://bookk.co.kr/bookStore/6adb013c13b8a276e6a68084" }
       ]
     },
     {
@@ -78,10 +78,10 @@ window.CHURCH = {
       desc: "초대교회 강단에서 선포된 설교를 따라 본문과 묵상, 두 가지 질문과 기도를 담았습니다. 사도행전의 교회가 오늘 우리의 자리에서 다시 살아나기를 바라며 엮었습니다.",
       cover: "images/acts-today-1.jpg",
       items: [
-        { title: "1권", sub: "1~3월 · 말씀하시는 하나님, 십자가의 그리스도", price: "13,000원", url: "https://bookk.co.kr/bookStore/6af423e1d0a65c4f1a084a1c", cover: "images/acts-today-1.jpg" },
-        { title: "2권", sub: "4~6월 · 부활의 증인, 성령의 교회, 땅끝까지", price: "13,000원", url: "https://bookk.co.kr/bookStore/6af4238cb530d7bf01ea05dd", cover: "images/acts-today-2.jpg" },
-        { title: "3권", sub: "7~9월 · 감사의 사람, 기도의 사람, 열매 맺는 사람", price: "13,000원", url: "https://bookk.co.kr/bookStore/6af423b0815950a57841ed2b", cover: "images/acts-today-3.jpg" },
-        { title: "4권", sub: "10~12월 · 깨어 기도함, 다시 오실 주님, 오신 주님", price: "13,000원", url: "https://bookk.co.kr/bookStore/6af423ca9bb0a9dca3d50564", cover: "images/acts-today-4.jpg" }
+        { title: "1권", sub: "1~3월 · 말씀하시는 하나님, 십자가의 그리스도", price: "13,000원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/acts-1", cover: "images/acts-today-1.jpg" },
+        { title: "2권", sub: "4~6월 · 부활의 증인, 성령의 교회, 땅끝까지", price: "13,000원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/acts-2", cover: "images/acts-today-2.jpg" },
+        { title: "3권", sub: "7~9월 · 감사의 사람, 기도의 사람, 열매 맺는 사람", price: "13,000원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/acts-3", cover: "images/acts-today-3.jpg" },
+        { title: "4권", sub: "10~12월 · 깨어 기도함, 다시 오실 주님, 오신 주님", price: "13,000원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/acts-4", cover: "images/acts-today-4.jpg" }
       ]
     },
     {
@@ -91,10 +91,10 @@ window.CHURCH = {
       desc: "말씀과 매일 묵상, 42일 작정기도로 걷는 6주 제자훈련 교재입니다. 직분자의 자격부터 교회 생활까지, 교회를 세우는 사람의 길을 함께 배웁니다.",
       cover: "https://file.bookk.co.kr/thumbnails/products/6af0227ab530d7bf01cfe86f/thumbnail?w=600",
       items: [
-        { title: "1권", sub: "직분자의 자격", price: "7,100원", url: "https://bookk.co.kr/bookStore/6af0227ab530d7bf01cfe86f" },
-        { title: "2권", sub: "직분자와 담임목사의 관계", price: "7,200원", url: "https://bookk.co.kr/bookStore/6aed60d09bb0a9dca3b4c9b7" },
-        { title: "3권", sub: "직분자와 개인의 삶", price: "7,100원", url: "https://bookk.co.kr/bookStore/6aed60f0815950a57820d67a" },
-        { title: "4권", sub: "직분자의 교회 생활 · 예배와 헌금", price: "7,300원", url: "https://bookk.co.kr/bookStore/6aed61052338ad95f594fd29" }
+        { title: "1권", sub: "직분자의 자격", price: "7,100원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/hope-1" },
+        { title: "2권", sub: "직분자와 담임목사의 관계", price: "7,200원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/hope-2" },
+        { title: "3권", sub: "직분자와 개인의 삶", price: "7,100원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/hope-3" },
+        { title: "4권", sub: "직분자의 교회 생활 · 예배와 헌금", price: "7,300원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/hope-4" }
       ]
     },
     {
@@ -104,7 +104,7 @@ window.CHURCH = {
       desc: "\"왜 구원을 받아야 하지?\" \"왜 하필 예수님이지?\" 신앙을 처음 시작할 때 생기는 질문에 성경이 무엇이라 대답하는지 양육자와 함께 찾아갑니다.",
       cover: "https://file.bookk.co.kr/thumbnails/products/6ae88fb3b81461bb8ecd5fa4/thumbnail?w=600",
       items: [
-        { title: "종이책", sub: "4주 과정 · 62쪽", price: "6,300원", url: "https://bookk.co.kr/bookStore/6ae88fb3b81461bb8ecd5fa4" }
+        { title: "종이책", sub: "4주 과정 · 62쪽", price: "6,300원", url: "https://chaeknalgae-publishing.weejaes.workers.dev/books/new-members" }
       ]
     }
   ],
